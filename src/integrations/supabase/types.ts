@@ -22,10 +22,11 @@ export type Database = {
           expires_at: string
           id: string
           name: string | null
-          plan_data: Json
+          plan_data: NonNullable<Json>
           resume_token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_step?: number
@@ -33,7 +34,7 @@ export type Database = {
           expires_at?: string
           id?: string
           name?: string | null
-          plan_data?: Json
+          plan_data?: NonNullable<Json>
           resume_token: string
           updated_at?: string
         }
@@ -44,7 +45,7 @@ export type Database = {
           expires_at?: string
           id?: string
           name?: string | null
-          plan_data?: Json
+          plan_data?: NonNullable<Json>
           resume_token?: string
           updated_at?: string
         }
@@ -74,6 +75,7 @@ export type Database = {
           synced_to_google_sheets: boolean | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           city?: string | null
@@ -131,14 +133,15 @@ export type Database = {
           location_state: string | null
           location_zip: string | null
           name: string | null
-          plan_data: Json
+          plan_data: NonNullable<Json>
           plan_version: string | null
           reminder_preferences: Json | null
           reminders_active: boolean
           resume_token: string | null
-          selected_assets: Json
+          selected_assets: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -147,12 +150,12 @@ export type Database = {
           location_state?: string | null
           location_zip?: string | null
           name?: string | null
-          plan_data?: Json
+          plan_data?: NonNullable<Json>
           plan_version?: string | null
           reminder_preferences?: Json | null
           reminders_active?: boolean
           resume_token?: string | null
-          selected_assets?: Json
+          selected_assets?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -163,12 +166,12 @@ export type Database = {
           location_state?: string | null
           location_zip?: string | null
           name?: string | null
-          plan_data?: Json
+          plan_data?: NonNullable<Json>
           plan_version?: string | null
           reminder_preferences?: Json | null
           reminders_active?: boolean
           resume_token?: string | null
-          selected_assets?: Json
+          selected_assets?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -183,6 +186,7 @@ export type Database = {
           plan_id: string
           recipients: string[]
         }
+        ComputedFields: never
         Insert: {
           cadence: string
           id?: string
@@ -225,6 +229,7 @@ export type Database = {
           sync_status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           cost_library_id: string
           created_at?: string | null
@@ -261,6 +266,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -286,6 +292,7 @@ export type Database = {
           request_count: number | null
           window_start: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           endpoint: string
@@ -311,6 +318,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -345,7 +353,7 @@ export type Database = {
           monthly_revenue: number | null
           operating_hours: string | null
           owner_id: string
-          recommendations: Json
+          recommendations: NonNullable<Json>
           revenue_model: Json | null
           roi_percentage: number | null
           selected_sports: Json | null
@@ -356,8 +364,9 @@ export type Database = {
           total_investment: number | null
           total_square_footage: number | null
           updated_at: string
-          wizard_responses: Json
+          wizard_responses: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           amenities?: Json | null
           break_even_months?: number | null
@@ -377,7 +386,7 @@ export type Database = {
           monthly_revenue?: number | null
           operating_hours?: string | null
           owner_id: string
-          recommendations: Json
+          recommendations: NonNullable<Json>
           revenue_model?: Json | null
           roi_percentage?: number | null
           selected_sports?: Json | null
@@ -388,7 +397,7 @@ export type Database = {
           total_investment?: number | null
           total_square_footage?: number | null
           updated_at?: string
-          wizard_responses: Json
+          wizard_responses: NonNullable<Json>
         }
         Update: {
           amenities?: Json | null
@@ -409,7 +418,7 @@ export type Database = {
           monthly_revenue?: number | null
           operating_hours?: string | null
           owner_id?: string
-          recommendations?: Json
+          recommendations?: NonNullable<Json>
           revenue_model?: Json | null
           roi_percentage?: number | null
           selected_sports?: Json | null
@@ -420,7 +429,7 @@ export type Database = {
           total_investment?: number | null
           total_square_footage?: number | null
           updated_at?: string
-          wizard_responses?: Json
+          wizard_responses?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -429,7 +438,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_old_rate_limits: { Args: never; Returns: undefined }
+      cleanup_old_rate_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -455,12 +467,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -484,11 +496,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -509,11 +521,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -534,11 +546,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -551,11 +563,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
